@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Added_left_over_amount_to_next_Cycle__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Added left over amount to next Cycle</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

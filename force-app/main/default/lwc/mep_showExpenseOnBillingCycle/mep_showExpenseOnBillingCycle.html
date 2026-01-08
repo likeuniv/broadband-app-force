@@ -1,0 +1,106 @@
+<!-- monthlyBillingExpenses.html -->
+<template>
+    <div class="slds-box slds-theme_default">
+        <lightning-card title="Related Expenses" icon-name="standard:expense">
+            <div class="slds-m-around_medium">
+                <template if:true={error}>
+                    <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        {error.body.message}
+                    </div>
+                </template>
+
+                <template if:true={isLoading}>
+
+                    <div class="loading-wrapper">
+                        <span class="loader"></span>
+                        <div class="loader-text"><b>Loading…</b></div>
+                    </div>
+
+                </template>
+                <template if:false={isLoading}>
+                    <template if:true={expenses}>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Name">Name</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Amount">Amount</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Bill Start Date">Bill Start Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Bill End Date">Bill End Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Days">Days</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Claimed">Claimed</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={expenses} for:item="expense">
+                                    <tr key={expense.Id} class="slds-hint-parent">
+                                        <td>
+                                            <div class="slds-truncate" title={expense.Name}>{expense.Name}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={expense.Amount__c}>₹{expense.Amount__c}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={expense.Bill_Start_Date__c}>
+                                                {expense.Bill_Start_Date__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={expense.Bill_End_Date__c}>
+                                                {expense.Bill_End_Date__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={expense.No_of_Days__c}>
+                                                {expense.No_of_Days__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={expense.Amount_claimed__c}>
+                                                ₹{expense.Amount_claimed__c}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                                <tr class="slds-hint-parent">
+                                    <td>
+                                        <div class="slds-truncate" title="Total"><b>Total</b></div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={totalAmount}><b>{totalAmount}</b></div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title="---"><b>---</b></div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title="---"><b>---</b></div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={totalDays}><b>{totalDays}</b></div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate" title={totalClaimAmount}><b>{totalClaimAmount}</b>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </template>
+
+                    <template if:false={expenses}>
+                        <p>No related expenses found.</p>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

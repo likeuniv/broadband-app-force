@@ -1,0 +1,225 @@
+<template>
+    <lightning-card variant="Narrow" title="Create Expense">
+        <!-- Claim card - Start -->
+        <template if:true={billingCycleAvailable}>
+            <div class="claim-card">
+                <div class="claim-card__header">
+                    <div class="claim-card__title">
+                        <span class="claim-card__badge">Billing Cycle<lightning-helptext content={addedToNextMonth}></lightning-helptext></span>
+                        <h3 class="claim-card__name">{billingCycle.Name}</h3>
+                    </div>
+                    <div class="claim-card__icon" aria-hidden="true">
+                        <lightning-icon icon-name="utility:money" size="medium" alternative-text="Wallet">
+                        </lightning-icon>
+                    </div>
+                </div>
+
+                <div class="claim-card__body">
+                    <div class="stat">
+                        <div class="stat__label">Amount left</div>
+                        <div class="stat__value stat__value--primary">{balanceRemainToClaim}</div>
+                    </div>
+                    <div class="divider" role="separator"></div>
+                    <div class="stat">
+                        <div class="stat__label">Days left</div>
+                        <div class="stat__value">{daysRemainToClaim}</div>
+                    </div>
+                </div>
+
+                <div class="claim-card__footer">
+                    <lightning-button variant="neutral" label="Check" title="Check" onclick={handleToggleForm}>
+                    </lightning-button>
+                    <lightning-button variant="destructive" label="Estimates" title="Calc Estimates"
+                        onclick={handleShowModal}>
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Other Expenses" title="Get Other Expenses"
+                        onclick={handleGetExpRecords}>
+                    </lightning-button>
+                    <lightning-button variant="success" label={btnFormText} title="Create Expense"
+                        onclick={handleShowForm}>
+                    </lightning-button>
+                    <template if:true={showTable}>
+                        <lightning-button-icon icon-name="utility:close" alternative-text="close" title="close"
+                            onclick={handleCloseTable}>
+                        </lightning-button-icon>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <!-- Claim Card - End -->
+
+        <!-- Check Form - Start -->
+        <template if:true={showCheckFrom}>
+            <div class="slds-box slds-m-around_medium slds-p-around_medium max-width-small">
+                <div>
+                    <h3 class="table-title">Check amount validation</h3>
+                </div>
+                <div class="slds-p-around_small">
+                    <div>
+                        <lightning-input type="number" step="any" min="0" variant="label-stacked" name="checkAmount"
+                            label="Enter Amount to Check" onchange={handleFieldChange}></lightning-input>
+                    </div>
+                    <div class="slds-m-top_medium">
+                        <p><span class="slds-text-heading_small">Validation : </span><span class="slds-text-font_monospace">{checkAmountValidation}</span>
+                        </p>
+                    </div>
+                    <div class="slds-m-top_medium">
+                        <lightning-button class="slds-m-right_medium" variant="destructive" label="Close" title="close"
+                            onclick={handleToggleForm}>
+                        </lightning-button>
+                        <lightning-button class="slds-m-right_small" variant="success" label="Check" title="check"
+                            onclick={checkFormAmount}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <!-- Check Form - End  -->
+
+        <!-- Other Expense Table - Start  -->
+        <template if:true={showTable}>
+            <div class="slds-box slds-m-around_medium slds-p-around_medium">
+                <template if:true={expenseRecords.length}>
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3 class="table-title">Expense Records</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="table table--striped table--hover table--compact">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Amount</th>
+                                        <th scope="col">Start date</th>
+                                        <th scope="col">End date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={expenseRecords} for:item="exp">
+                                        <tr key={exp.Id}>
+                                            <td data-label="Amount">{exp.Amount__c}</td>
+                                            <td data-label="Start date">{exp.Bill_Start_Date__c}</td>
+                                            <td data-label="End date">{exp.Bill_End_Date__c}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </template>
+                <template if:false={expenseRecords.length}>
+                    <div class="slds-align_absolute-center slds-p-around_medium">
+                        <p class="slds-text-heading_large">No Expense Found!!!</p>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <!-- Other Expense Table - End -->
+
+        <!-- Expense Form - Start -->
+        <template if:true={showForm}>
+            <div class="slds-box slds-m-around_medium slds-p-around_medium max-width-medium">
+                <form onsubmit={handleExpenseSubmit}>
+                    <div
+                        class="slds-align_absolute-center slds-m-around_medium slds-p-bottom_medium slds-border_bottom">
+                        <h2 class="slds-text-heading_large">Create Expense</h2>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <lightning-input type="number" step="any" min="0" variant="standard" name="Amount__c"
+                                value={Amount__c} label="Enter Amount" onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input type="number" step="any" min="0" variant="standard"
+                                name="Amount_claimed__c" value={Amount_claimed__c} label="Enter amount claimed"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <lightning-input type="date" variant="standard" name="Bill_Start_Date__c"
+                                value={Bill_Start_Date__c} label="Enter Bill Start Date" onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input type="date" variant="standard" name="Bill_End_Date__c"
+                                value={Bill_End_Date__c} label="Enter Bill End Date" onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-m-top_medium slds-m-bottom_medium">
+                            <lightning-input type="text" variant="standard" name="Bill_Start_Date__c"
+                                value={calc_days_between} label="Calculate days as per dates" readonly>
+                            </lightning-input>
+                            <lightning-button variant="neutral" class="slds-m-top_medium" label="Calculate"
+                                title="Calculate" onclick={handleCalculateDays}></lightning-button>
+                        </div>
+                        <div class="slds-col slds-m-top_medium slds-m-bottom_medium">
+                            <lightning-input type="date" variant="standard" name="Bill_Start_Date__c"
+                                value={calc_end_date} label="Get estimated bill end date" readonly>
+                            </lightning-input>
+                            <lightning-button variant="neutral" class="slds-m-top_medium" label="Get"
+                                title="Get" onclick={handleCalculateEndingDate}></lightning-button>
+                            <lightning-button variant="success" class="slds-m-top_medium slds-m-left_medium" label="Update"
+                                title="Update" onclick={handleUpdateBillEndDate}></lightning-button>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <lightning-input type="number" variant="standard" name="Estimated_Claimable_Days__c"
+                                value={Estimated_Claimable_Days__c} label="Estimated Claimable days"
+                                onchange={handleFieldChange}></lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input type="number" variant="standard" name="Actual_Claimed_Days__c"
+                                value={Actual_Claimed_Days__c} label="Actual Claimed days" onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-m-top_large">
+                            <lightning-input type="toggle" message-toggle-active="Yes"
+                                message-toggle-inactive="No"
+                                label="I acknowledge to create an expense with above details. Please check this to confirm."
+                                name="acknowledgeExpense" onchange={handleCheckboxChange}></lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-align_absolute-center slds-m-top_large slds-m-bottom_meduim">
+                        <lightning-button class="slds-m-right_small" variant="destructive" label="Cancel" title="Cancel"
+                            onclick={handleShowForm}></lightning-button>
+                        <lightning-button class="slds-m-right_small" disabled={buttonDisabled} variant="success"
+                            label="Create" title="Create" type="submit"></lightning-button>
+                    </div>
+                </form>
+            </div>
+        </template>
+        <!-- Expense Form - End -->
+
+    </lightning-card>
+    <!-- Backdrop + Modal -->
+    <template if:true={isOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+
+
+                <!-- Body: render child LWC here -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <c-mep_get-estimated-amountsper-days is-parent-available ondayselect={handleDaySelect}>
+                    </c-mep_get-estimated-amountsper-days>
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

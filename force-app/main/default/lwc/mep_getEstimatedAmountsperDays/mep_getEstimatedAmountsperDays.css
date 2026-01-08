@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+/* Table: subtle polish without fighting SLDS */
+.est-table {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Hover highlight that doesn’t override SLDS striping */
+.row-hover:hover {
+  background: #fafafa;
+}
+
+/* Make amounts align neatly on the right */
+.slds-text-align_right {
+  text-align: right;
+}
+
+/* Slightly tighter radio column to avoid wrapping */
+.radio-tight {
+  display: inline-block;
+}
+
+/* Prevent overly wide text in amount columns on small screens */
+@media (max-width: 480px) {
+  .slds-truncate {
+    max-width: 8rem;
+  }
+}
+
+
+.text-red {
+    color: #c23934; /* Salesforce SLDS error color */
+    font-weight: 600; /* Optional for emphasis */
+}
+
+
+/* Loading Spinner */
+.loading-wrapper{
+	margin: 20px 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	height: 200px;
+}
+
+.loader-text{
+	text-transform: capitalize;
+	padding: 5px 0;
+	font-size: 20px;
+}
+
+.loader{
+	width: 48px;
+	height: 48px;
+	border: 3px dotted #000;
+	border-style: solid solid dotted dotted;
+	border-radius: 50%;
+	display: inline-block;
+	position: relative;
+	box-sizing: border-box;
+	animation: rotation 2s linear infinite;
+}
+
+.loader::after{
+	content: '';
+	box-sizing: border-box;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	margin: auto;
+	border: 3px dotted #ff3d00;
+	border-style: solid solid dotted;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	animation: rotationBack 1s linear infinite;
+	transform-origin: center center;
+}
+
+@keyframes rotation{
+	0%{
+		transform: rotate(0deg);
+	}
+	100%{
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes rotationBack{
+	0%{
+		transform: rotate(0deg);
+	}
+	100%{
+		transform: rotate(-360deg);
+	}
+}

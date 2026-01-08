@@ -1,0 +1,103 @@
+/* monthlyBillingSummary.css */
+
+.summary-container {
+  padding: 1rem;
+}
+
+/* Typography & layout */
+.total-amount-display {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.amount-value {
+  font-size: 2rem;
+  font-weight: 400; /* slightly heavier than 300 for readability */
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* Soft themes */
+.amount-bg--credited {
+  background: linear-gradient(135deg, #eaf9f1 0%, #dff5ea 100%);
+  border: 1px solid #c8ead7;
+}
+
+.amount-bg--pending {
+  background: linear-gradient(135deg, #fff6e8 0%, #ffefd6 100%);
+  border: 1px solid #ffe1b3;
+}
+
+.amount-text--credited {
+  color: #0b6a3b; /* deep green */
+  font-weight: 600;
+}
+
+.amount-text--pending {
+  color: #8a4600; /* warm brown/orange */
+  font-weight: 600;
+}
+
+/* Controls */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.toggle-button {
+  margin-left: auto;
+}
+
+/* Modal: using SLDS modal, these are optional enhancements */
+.slds-modal__container {
+  border-radius: 8px;
+}
+.slds-modal__header {
+  border-bottom: 1px solid #e6e6e6;
+}
+.slds-modal__footer {
+  border-top: 1px solid #e6e6e6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .amount-value {
+    font-size: 1.6rem;
+    padding: 0.75rem;
+  }
+}
+
+
+/* Status row: aligns icon and text nicely */
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Ensure status text inherits the same tone as amount text */
+.status-text.amount-text--credited,
+.amount-text--credited {
+  color: #0b6a3b;
+  font-weight: 600;
+}
+
+.status-text.amount-text--pending,
+.amount-text--pending {
+  color: #8a4600;
+  font-weight: 600;
+}
+
+/* Match icon color with text tone */
+.amount-text--credited lightning-icon svg {
+  fill: #0b6a3b;
+}
+
+.amount-text--pending lightning-icon svg {
+  fill: #8a4600;
+}

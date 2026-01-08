@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Estimated_claimable_days__c</fullName>
+    <label>Total Estimated claimable days</label>
+    <summarizedField>Expense__c.Estimated_Claimable_Days__c</summarizedField>
+    <summaryForeignKey>Expense__c.Monthly_Billing__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
